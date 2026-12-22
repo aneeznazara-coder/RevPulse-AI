@@ -1,0 +1,342 @@
+{
+  "quarter_label": "Q4 2026",
+  "forecast": {
+    "champion_model": "RevPulse AI Ensemble",
+    "ensemble_metrics": {
+      "mape_pct": 21.23,
+      "mae": 496222.0,
+      "rmse": 598742.0,
+      "r2": 0.227
+    },
+    "model_comparison": [
+      {
+        "model": "Moving Avg Baseline (3M)",
+        "role": "Baseline",
+        "mape_pct": 19.7,
+        "mae": 491900.0,
+        "rmse": 690687.0,
+        "r2": -0.029
+      },
+      {
+        "model": "Seasonal Trend Regression",
+        "role": "Statistical",
+        "mape_pct": 23.05,
+        "mae": 521321.0,
+        "rmse": 603771.0,
+        "r2": 0.214
+      },
+      {
+        "model": "Damped Holt Seasonal",
+        "role": "Time-Series",
+        "mape_pct": 22.42,
+        "mae": 529658.0,
+        "rmse": 612435.0,
+        "r2": 0.191
+      },
+      {
+        "model": "Ridge Calendar ML",
+        "role": "ML",
+        "mape_pct": 22.04,
+        "mae": 515162.0,
+        "rmse": 603733.0,
+        "r2": 0.214
+      },
+      {
+        "model": "RevPulse AI Ensemble",
+        "role": "Champion",
+        "mape_pct": 21.23,
+        "mae": 496222.0,
+        "rmse": 598742.0,
+        "r2": 0.227
+      }
+    ],
+    "holdout_months": [
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ]
+  },
+  "deal_risk": {
+    "champion_model": "Logistic Regression",
+    "comparison": [
+      {
+        "model": "Logistic Regression",
+        "roc_auc": 0.86,
+        "pr_auc": 0.885,
+        "f1": 0.835,
+        "precision": 0.795,
+        "recall": 0.879,
+        "brier": 0.146,
+        "cv_roc_auc": 0.863
+      },
+      {
+        "model": "Random Forest",
+        "roc_auc": 0.845,
+        "pr_auc": 0.87,
+        "f1": 0.827,
+        "precision": 0.792,
+        "recall": 0.865,
+        "brier": 0.155,
+        "cv_roc_auc": 0.844
+      },
+      {
+        "model": "Gradient Boosting",
+        "roc_auc": 0.834,
+        "pr_auc": 0.864,
+        "f1": 0.819,
+        "precision": 0.789,
+        "recall": 0.851,
+        "brier": 0.162,
+        "cv_roc_auc": 0.835
+      }
+    ],
+    "train_samples": 868,
+    "test_samples": 245,
+    "total_closed_samples": 1113,
+    "positive_rate_pct": 57.7,
+    "champion_scores": {
+      "model": "Logistic Regression",
+      "roc_auc": 0.86,
+      "pr_auc": 0.885,
+      "f1": 0.835,
+      "precision": 0.795,
+      "recall": 0.879,
+      "brier": 0.146,
+      "cv_roc_auc": 0.863
+    },
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.121
+      },
+      {
+        "fpr": 0.01,
+        "tpr": 0.27
+      },
+      {
+        "fpr": 0.019,
+        "tpr": 0.34
+      },
+      {
+        "fpr": 0.029,
+        "tpr": 0.376
+      },
+      {
+        "fpr": 0.038,
+        "tpr": 0.39
+      },
+      {
+        "fpr": 0.048,
+        "tpr": 0.411
+      },
+      {
+        "fpr": 0.067,
+        "tpr": 0.489
+      },
+      {
+        "fpr": 0.087,
+        "tpr": 0.504
+      },
+      {
+        "fpr": 0.096,
+        "tpr": 0.525
+      },
+      {
+        "fpr": 0.115,
+        "tpr": 0.61
+      },
+      {
+        "fpr": 0.125,
+        "tpr": 0.624
+      },
+      {
+        "fpr": 0.135,
+        "tpr": 0.638
+      },
+      {
+        "fpr": 0.154,
+        "tpr": 0.652
+      },
+      {
+        "fpr": 0.163,
+        "tpr": 0.681
+      },
+      {
+        "fpr": 0.173,
+        "tpr": 0.688
+      },
+      {
+        "fpr": 0.183,
+        "tpr": 0.702
+      },
+      {
+        "fpr": 0.192,
+        "tpr": 0.709
+      },
+      {
+        "fpr": 0.202,
+        "tpr": 0.723
+      },
+      {
+        "fpr": 0.221,
+        "tpr": 0.738
+      },
+      {
+        "fpr": 0.231,
+        "tpr": 0.745
+      },
+      {
+        "fpr": 0.24,
+        "tpr": 0.787
+      },
+      {
+        "fpr": 0.26,
+        "tpr": 0.809
+      },
+      {
+        "fpr": 0.269,
+        "tpr": 0.83
+      },
+      {
+        "fpr": 0.279,
+        "tpr": 0.837
+      },
+      {
+        "fpr": 0.298,
+        "tpr": 0.879
+      },
+      {
+        "fpr": 0.308,
+        "tpr": 0.887
+      },
+      {
+        "fpr": 0.327,
+        "tpr": 0.894
+      },
+      {
+        "fpr": 0.356,
+        "tpr": 0.922
+      },
+      {
+        "fpr": 0.365,
+        "tpr": 0.929
+      },
+      {
+        "fpr": 0.385,
+        "tpr": 0.936
+      },
+      {
+        "fpr": 0.394,
+        "tpr": 0.943
+      },
+      {
+        "fpr": 0.442,
+        "tpr": 0.95
+      },
+      {
+        "fpr": 0.471,
+        "tpr": 0.957
+      },
+      {
+        "fpr": 0.5,
+        "tpr": 0.965
+      },
+      {
+        "fpr": 0.529,
+        "tpr": 0.972
+      },
+      {
+        "fpr": 0.606,
+        "tpr": 0.979
+      },
+      {
+        "fpr": 0.625,
+        "tpr": 0.986
+      },
+      {
+        "fpr": 0.635,
+        "tpr": 0.993
+      },
+      {
+        "fpr": 0.933,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "confusion_matrix": {
+      "tn": 72,
+      "fp": 32,
+      "fn": 17,
+      "tp": 124
+    },
+    "feature_importances": [
+      {
+        "feature": "days_since_last_activity",
+        "label": "Days Since Last Touch",
+        "importance": 0.3121
+      },
+      {
+        "feature": "sentiment_score",
+        "label": "Call/Email Sentiment",
+        "importance": 0.1709
+      },
+      {
+        "feature": "stall_ratio",
+        "label": "Stage Stall Ratio",
+        "importance": 0.1364
+      },
+      {
+        "feature": "discount_pct",
+        "label": "Discount Pressure",
+        "importance": 0.0741
+      },
+      {
+        "feature": "push_count",
+        "label": "Close-Date Push Count",
+        "importance": 0.0692
+      },
+      {
+        "feature": "exec_sponsor_engaged",
+        "label": "Executive Sponsor",
+        "importance": 0.0479
+      },
+      {
+        "feature": "account_health",
+        "label": "Account Health Score",
+        "importance": 0.0393
+      },
+      {
+        "feature": "activity_velocity",
+        "label": "Engagement Velocity",
+        "importance": 0.0389
+      },
+      {
+        "feature": "amount_log",
+        "label": "Deal Size (log)",
+        "importance": 0.0337
+      },
+      {
+        "feature": "sales_cycle_days",
+        "label": "Deal Age / Cycle",
+        "importance": 0.0246
+      }
+    ],
+    "anomaly_summary": {
+      "total_open_deals": 220,
+      "flagged_anomalies": 12,
+      "high_risk_count": 86,
+      "medium_risk_count": 40,
+      "low_risk_count": 94,
+      "high_risk_revenue": 11308500.0
+    }
+  }
+}

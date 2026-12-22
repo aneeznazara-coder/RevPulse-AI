@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevPulse AI — Revenue Forecasting &amp; Deal-Risk Intelligence</title>
+  <meta name="description" content="Executive AI revenue forecasting, deal-risk scoring, IsolationForest anomaly detection, What-If simulation, and safe read-only Text-to-SQL CRM analytics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpolyline points='7 21 13 15 17 19 25 11' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='19 11 25 11 25 17' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 17 9 11 13 15 21 7"></polyline>
+            <polyline points="15 7 21 7 21 13"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">RevPulse AI</div>
+          <div class="brand-sub">Revenue Intelligence</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="overview" id="nav-overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Overview &amp; Forecast
+        </button>
+
+        <button class="nav-btn" data-view="deals" id="nav-deals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          </svg>
+          Deal-Risk Radar
+          <span class="nav-count" id="sidebar-risk-count">—</span>
+        </button>
+
+        <button class="nav-btn" data-view="ask" id="nav-ask">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 9h8"></path>
+            <path d="M8 13h5"></path>
+          </svg>
+          Ask CRM (SQL AI)
+        </button>
+
+        <button class="nav-btn" data-view="simulator" id="nav-simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          What-If Simulator
+        </button>
+
+        <button class="nav-btn" data-view="mllab" id="nav-mllab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"></path>
+            <path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3"></path>
+          </svg>
+          ML Lab &amp; Metrics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="snapshot-row"><span>Snapshot</span><strong id="sidebar-date" class="mono">2026-12-22</strong></div>
+        <div class="snapshot-row"><span>Active Quarter</span><strong id="sidebar-quarter">Q4 2026</strong></div>
+        <div class="snapshot-row"><span>CRM Deals</span><strong id="sidebar-deals" class="mono">—</strong></div>
+        <div class="snapshot-row"><span>Anomaly Alerts</span><strong id="sidebar-anomalies" class="mono">—</strong></div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1 class="page-title" id="page-title">Revenue Overview &amp; Forecast</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="meta-chip hide-sm">Ensemble RMSE: <strong id="chip-rmse">—</strong></span>
+          <span class="meta-chip hide-sm">Risk ROC-AUC: <strong id="chip-auc">—</strong></span>
+          <button class="btn btn-sm" id="quick-ask-btn">Ask CRM</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: OVERVIEW & FORECAST -->
+        <section class="view-panel active" id="view-overview">
+          <div class="section-intro">
+            <p>Live Q4 2026 forecast combining 24 months of historical bookings, an AI forecasting ensemble with prediction intervals, and deal-level risk scoring across the open pipeline.</p>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Q4 2026 AI Forecast</span><span class="badge badge-primary">Ensemble</span></div>
+              <div class="kpi-value" id="kpi-q4-forecast">—</div>
+              <div class="kpi-sub" id="kpi-q4-sub">Loading…</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Q4 Booked MTD</span><span id="kpi-q4-quota-label" class="mono">—</span></div>
+              <div class="kpi-value" id="kpi-q4-booked">—</div>
+              <div class="kpi-sub" id="kpi-q4-booked-sub">Loading…</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Open Pipeline</span><span id="kpi-open-count" class="mono">—</span></div>
+              <div class="kpi-value" id="kpi-pipeline">—</div>
+              <div class="kpi-sub" id="kpi-pipeline-sub">Loading…</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>High-Risk Revenue</span><span id="kpi-risk-badge" class="badge badge-high">—</span></div>
+              <div class="kpi-value" id="kpi-high-risk">—</div>
+              <div class="kpi-sub" id="kpi-high-risk-sub">Loading…</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Monthly Revenue Forecast &amp; Prediction Intervals</h2>
+                <p class="card-desc">Actual completed bookings (2025-01 – 2026-11), partial Dec MTD, chronological holdout check, and 6-month H1 2027 forecast.</p>
+              </div>
+              <div class="control-group">
+                <label class="toggle-label"><input type="checkbox" id="toggle-ci" checked /> 80% / 95% CI Bands</label>
+                <label class="toggle-label"><input type="checkbox" id="toggle-quota" checked /> Quota Line</label>
+                <label class="toggle-label"><input type="checkbox" id="toggle-naive" /> 3M Baseline</label>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#0f172a"></span> Actual Revenue</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8"></span> AI Ensemble Forecast</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#059669"></span> Quota Target</span>
+              <span class="legend-item"><span class="legend-swatch band"></span> Uncertainty Band</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8"></span> Naive Baseline</span>
+            </div>
+            <div class="chart-wrap" id="forecast-chart-wrap">
+              <div class="chart-tooltip" id="forecast-tooltip"></div>
+            </div>
+            <div class="metrics-strip" id="overview-model-strip"></div>
+          </div>
+
+          <div class="grid-asymmetric">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Priority At-Risk Deals</h2>
+                  <p class="card-desc">Highest-value open deals flagged High Risk by the calibrated classifier. Click a row to inspect drivers &amp; email draft.</p>
+                </div>
+                <button class="btn btn-sm" id="view-all-risk-btn">Open Risk Radar</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Account / Stage</th>
+                      <th class="num">Amount</th>
+                      <th class="num">Win Prob</th>
+                      <th>Primary Risk Signal</th>
+                      <th class="num">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-risk-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Open Pipeline by Stage</h2>
+                  <p class="card-desc">Total unadjusted pipeline (blue) vs AI-weighted forecast (emerald).</p>
+                </div>
+              </div>
+              <div class="funnel-list" id="stage-funnel"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pipeline Exposure by Segment</h2>
+                  <p class="card-desc">Open value, AI-weighted value, and high-risk share across tiers.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Segment</th>
+                      <th class="num">Deals</th>
+                      <th class="num">Open Pipe</th>
+                      <th class="num">AI Weighted</th>
+                      <th class="num">High Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="segment-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Historical Win Rate by Region</h2>
+                  <p class="card-desc">Closed-won performance across global territories (24M history).</p>
+                </div>
+              </div>
+              <div class="chart-wrap" style="min-height:200px" id="region-chart-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DEAL-RISK RADAR -->
+        <section class="view-panel" id="view-deals">
+          <div class="section-intro">
+            <p>Inspect every open deal scored by our win-probability classifier and IsolationForest anomaly detector. Click any row for exact risk-factor attribution and a tailored follow-up email.</p>
+            <span class="meta-chip" id="deals-summary-chip">Loading…</span>
+          </div>
+
+          <div class="card">
+            <div class="filters-bar">
+              <input type="search" id="deal-search" class="input search-input" placeholder="Search account, deal ID, or rep…" />
+              <select id="filter-segment" class="select" aria-label="Filter by segment">
+                <option value="All">All Segments</option>
+                <option value="Enterprise">Enterprise</option>
+                <option value="Mid-Market">Mid-Market</option>
+                <option value="SMB">SMB</option>
+              </select>
+              <select id="filter-region" class="select" aria-label="Filter by region">
+                <option value="All">All Regions</option>
+                <option value="North America">North America</option>
+                <option value="EMEA">EMEA</option>
+                <option value="APAC">APAC</option>
+                <option value="LATAM">LATAM</option>
+              </select>
+              <select id="filter-stage" class="select" aria-label="Filter by stage">
+                <option value="All">All Stages</option>
+                <option value="Prospecting">Prospecting</option>
+                <option value="Discovery">Discovery</option>
+                <option value="Proposal">Proposal</option>
+                <option value="Negotiation">Negotiation</option>
+              </select>
+              <select id="filter-tier" class="select" aria-label="Filter by risk tier">
+                <option value="All">All Risk Tiers</option>
+                <option value="High">High Risk</option>
+                <option value="Medium">Medium Risk</option>
+                <option value="Low">Low Risk</option>
+              </select>
+              <select id="filter-sort" class="select" aria-label="Sort deals">
+                <option value="risk_score">Sort: Risk Score</option>
+                <option value="amount">Sort: Deal Amount</option>
+                <option value="days_dark">Sort: Days Dark</option>
+                <option value="days_in_stage">Sort: Days in Stage</option>
+                <option value="anomaly_score">Sort: Anomaly Score</option>
+                <option value="close_date">Sort: Close Date</option>
+              </select>
+              <label class="toggle-label"><input type="checkbox" id="filter-anomaly" /> Anomalies Only</label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account / Owner</th>
+                    <th>Stage &amp; Segment</th>
+                    <th class="num">Amount</th>
+                    <th class="num">Close Date</th>
+                    <th class="num">Dwell / Dark</th>
+                    <th class="num">Win Prob</th>
+                    <th class="num">Risk Tier</th>
+                  </tr>
+                </thead>
+                <tbody id="deals-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ASK CRM (TEXT-TO-SQL) -->
+        <section class="view-panel" id="view-ask">
+          <div class="section-intro">
+            <p>Ask sales &amp; revenue questions in plain English. Queries compile to verified read-only SQL executed directly against SQLite (<code class="mono">mode=ro</code>) with live charts and CSV export.</p>
+          </div>
+
+          <div class="card">
+            <form class="ask-bar" id="ask-form">
+              <input type="text" id="ask-input" class="input ask-input" placeholder="e.g., Which enterprise deals are at risk in Q4 2026?" value="Which enterprise deals are at risk in Q4 2026?" />
+              <button type="submit" class="btn btn-primary" id="ask-submit-btn">Run Query</button>
+            </form>
+            <div class="chips-row" id="ask-chips"></div>
+
+            <div id="ask-result-area">
+              <div class="empty-state">Ask a question above or click a sample prompt to query your CRM database live.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: WHAT-IF SIMULATOR -->
+        <section class="view-panel" id="view-simulator">
+          <div class="section-intro">
+            <p>Stress-test how operational improvements—win-rate lift, deal sizing, sales-cycle velocity, or recovering stalled high-risk deals—change projected Q4 2026 attainment.</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Scenario Levers</h2>
+                  <p class="card-desc">Adjust sliders to recompute forecast live from open pipeline.</p>
+                </div>
+                <button class="btn btn-sm" id="sim-reset-btn">Reset</button>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span class="slider-label">Win Rate Shift</span>
+                  <span class="slider-value" id="val-win-rate">+4%</span>
+                </div>
+                <input type="range" id="sim-win-rate" min="-15" max="20" step="1" value="4" />
+                <div class="slider-hint">Applies percentage-point shift to every open deal's AI win probability.</div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span class="slider-label">Avg Deal Size Uplift</span>
+                  <span class="slider-value" id="val-deal-size">+5%</span>
+                </div>
+                <input type="range" id="sim-deal-size" min="-20" max="30" step="1" value="5" />
+                <div class="slider-hint">Models tighter discount discipline or multi-year expansion packaging.</div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span class="slider-label">Cycle-Time Reduction</span>
+                  <span class="slider-value" id="val-cycle">15%</span>
+                </div>
+                <input type="range" id="sim-cycle" min="0" max="45" step="1" value="15" />
+                <div class="slider-hint">Pulls forward a calibrated share of Q1 2027 weighted pipeline.</div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span class="slider-label">At-Risk Deal Recovery</span>
+                  <span class="slider-value" id="val-recovery">25%</span>
+                </div>
+                <input type="range" id="sim-recovery" min="0" max="65" step="5" value="25" />
+                <div class="slider-hint">Share of High-Risk deals saved through executive sponsorship intervention.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Projected Q4 2026 Attainment</h2>
+                  <p class="card-desc">Comparison of Baseline AI Ensemble Forecast vs Simulated Scenario against Quota.</p>
+                </div>
+                <span class="badge badge-primary" id="sim-delta-badge">—</span>
+              </div>
+
+              <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin-bottom:14px;">
+                <div class="drawer-stat"><span>Baseline Forecast</span><strong id="sim-baseline-val">—</strong></div>
+                <div class="drawer-stat"><span>Simulated Forecast</span><strong id="sim-projected-val" style="color:var(--primary)">—</strong></div>
+                <div class="drawer-stat"><span>Q4 Quota Target</span><strong id="sim-quota-val">—</strong></div>
+              </div>
+
+              <div class="attainment-track">
+                <div class="attainment-fill" id="sim-attainment-bar" style="width:0%"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); margin-bottom:18px;">
+                <span id="sim-baseline-att">Baseline: —</span>
+                <strong id="sim-projected-att" style="color:var(--ink)">Simulated: —</strong>
+              </div>
+
+              <div class="chart-wrap" style="min-height:210px" id="sim-chart-wrap"></div>
+
+              <div class="mt-18">
+                <h3 style="margin:0 0 8px; font-size:13px; color:var(--ink)">Revenue Uplift Drivers (Q4 Impact)</h3>
+                <div id="sim-drivers"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ML LAB & EVALUATION -->
+        <section class="view-panel" id="view-mllab">
+          <div class="section-intro">
+            <p>Full model transparency for technical reviews: chronological holdout forecasting benchmarks, 5-fold cross-validated deal-risk classification, IsolationForest anomalies, and relational database schema.</p>
+          </div>
+
+          <div class="grid-2" style="margin-top:0">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Forecasting Holdout Benchmark</h2>
+                  <p class="card-desc" id="ml-holdout-desc">Chronological 5-month holdout (no data leakage).</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th class="num">MAPE</th>
+                      <th class="num">RMSE</th>
+                      <th class="num">MAE</th>
+                      <th class="num">R²</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ml-forecast-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Deal-Risk Classifier Comparison</h2>
+                  <p class="card-desc">Stratified holdout + 5-fold CV ROC-AUC &amp; Brier calibration.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th class="num">AUC</th>
+                      <th class="num">CV AUC</th>
+                      <th class="num">F1</th>
+                      <th class="num">Brier</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ml-risk-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">ROC Curve (Champion Classifier)</h2>
+                  <p class="card-desc">True Positive Rate vs False Positive Rate on unseen closed deals.</p>
+                </div>
+              </div>
+              <div class="chart-wrap" style="min-height:240px" id="roc-chart-wrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Confusion Matrix &amp; Risk Distribution</h2>
+                  <p class="card-desc">Holdout classification counts and open pipeline risk histogram.</p>
+                </div>
+              </div>
+              <div id="cm-container"></div>
+              <div class="chart-wrap mt-18" style="min-height:130px" id="risk-hist-wrap"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Predictive Features</h2>
+                  <p class="card-desc">Relative feature importance driving win/loss risk scoring.</p>
+                </div>
+              </div>
+              <div class="factor-list" id="feature-imp-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">IsolationForest Pipeline Anomalies</h2>
+                  <p class="card-desc">Most unusual active opportunities flagged on discount, stall &amp; push signals.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th class="num">Amount</th>
+                      <th class="num">Score</th>
+                      <th>Reason</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ml-anomaly-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-18">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">SQLite Relational CRM Schema</h2>
+                <p class="card-desc">Tables queried by the REST API, ML pipeline, and read-only Ask CRM Text-to-SQL engine.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Table</th>
+                    <th>Primary Key</th>
+                    <th class="num">Rows</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody id="schema-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Deal Detail Slide-Out Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="deal-drawer" aria-label="Deal risk inspection">
+    <div class="drawer-head">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span class="mono" style="font-size:12px; color:var(--ink-muted)" id="drawer-deal-id">—</span>
+          <span id="drawer-risk-badge" class="badge">—</span>
+          <span id="drawer-anom-badge" class="badge badge-anomaly" style="display:none">Anomaly</span>
+        </div>
+        <h2 style="margin:0; font-size:17px; letter-spacing:-0.02em" id="drawer-title">—</h2>
+        <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px" id="drawer-subtitle">—</div>
+      </div>
+      <button class="btn btn-sm" id="drawer-close-btn" aria-label="Close drawer">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
