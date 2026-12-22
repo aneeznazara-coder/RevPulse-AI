@@ -1,6 +1,25 @@
+# Environment files
+.env
+.env.*
+!.env.example
 
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
-.env
 .pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
